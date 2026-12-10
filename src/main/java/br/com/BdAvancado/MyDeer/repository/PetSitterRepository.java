@@ -7,5 +7,4 @@ import java.util.UUID;
 
 public interface PetSitterRepository extends JpaRepository<PetSitter, UUID>
 {
-
 }

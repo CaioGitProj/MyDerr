@@ -8,5 +8,5 @@ import java.util.UUID;
 
 public interface GenericUserRepository extends JpaRepository<GenericUser, UUID>, JpaSpecificationExecutor<GenericUser>
 {
-
+    GenericUser findByUsername(String username);
 }

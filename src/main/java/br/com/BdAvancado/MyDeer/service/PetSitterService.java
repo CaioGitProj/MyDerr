@@ -2,8 +2,10 @@ package br.com.BdAvancado.MyDeer.service;
 
 import br.com.BdAvancado.MyDeer.model.GenericUser;
 import br.com.BdAvancado.MyDeer.model.PetSitter;
+import br.com.BdAvancado.MyDeer.model.auxiliaryClasses.PrecoPetSitter;
 import br.com.BdAvancado.MyDeer.repository.GenericUserRepository;
 import br.com.BdAvancado.MyDeer.repository.PetSitterRepository;
+import br.com.BdAvancado.MyDeer.repository.PrecoPetSitterRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +18,7 @@ public class PetSitterService
 {
     private final PetSitterRepository petSitterRepository;
     private final GenericUserRepository genericUserRepository;
+    private final PrecoPetSitterRepository precoPetSitterRepository;
 
     public PetSitter salvarSitter(PetSitter sitter)
     {

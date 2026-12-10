@@ -1,7 +1,9 @@
 package br.com.BdAvancado.MyDeer.controller.restCotrollers;
 
 import br.com.BdAvancado.MyDeer.controller.GenericController.CRUDController;
+import br.com.BdAvancado.MyDeer.model.GenericUser;
 import br.com.BdAvancado.MyDeer.model.PetSitter;
+import br.com.BdAvancado.MyDeer.service.GenericUserService;
 import br.com.BdAvancado.MyDeer.service.PetSitterService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +20,7 @@ import java.util.UUID;
 public class PetSitterController implements CRUDController
 {
     private final PetSitterService petSitterService;
+    private final GenericUserService genericUserService;
 
     @PostMapping
     public ResponseEntity<Void> salvar(@RequestBody PetSitter sitter)
@@ -57,5 +60,4 @@ public class PetSitterController implements CRUDController
         var url = gerarHeaderLocation(sitter.getId());
         return ResponseEntity.created(url).build();
     }
-
 }
