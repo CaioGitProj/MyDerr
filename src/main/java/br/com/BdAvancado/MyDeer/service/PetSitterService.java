@@ -41,4 +41,17 @@ public class PetSitterService
         return petSitterRepository.findById(id);
     }
 
+    public PrecoPetSitter salvarPrecoPetSitter(UUID sitterId, PrecoPetSitter preco)
+    {
+        Optional<PetSitter> sitter = petSitterRepository.findById(sitterId);
+
+        if (sitter.isEmpty())
+        {
+            return null;
+        }
+
+        preco.setPetSitter(sitter.get());
+
+        return precoPetSitterRepository.save(preco);
+    }
 }

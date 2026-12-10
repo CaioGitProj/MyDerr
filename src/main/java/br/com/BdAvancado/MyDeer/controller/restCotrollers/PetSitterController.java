@@ -1,8 +1,8 @@
 package br.com.BdAvancado.MyDeer.controller.restCotrollers;
 
 import br.com.BdAvancado.MyDeer.controller.GenericController.CRUDController;
-import br.com.BdAvancado.MyDeer.model.GenericUser;
 import br.com.BdAvancado.MyDeer.model.PetSitter;
+import br.com.BdAvancado.MyDeer.model.auxiliaryClasses.PrecoPetSitter;
 import br.com.BdAvancado.MyDeer.service.GenericUserService;
 import br.com.BdAvancado.MyDeer.service.PetSitterService;
 import lombok.RequiredArgsConstructor;
@@ -58,6 +58,24 @@ public class PetSitterController implements CRUDController
         }
 
         var url = gerarHeaderLocation(sitter.getId());
+        return ResponseEntity.created(url).build();
+    }
+
+    @PostMapping("/{id}/precos")
+    public ResponseEntity<Void> salvarPreco(
+            @PathVariable UUID id,
+            @RequestBody PrecoPetSitter preco)
+    {
+        PrecoPetSitter precoSalvo =
+                petSitterService.salvarPrecoPetSitter(id, preco);
+
+        if (precoSalvo == null)
+        {
+            return ResponseEntity.notFound().build();
+        }
+
+        var url = gerarHeaderLocation(precoSalvo.getId());
+
         return ResponseEntity.created(url).build();
     }
 }
