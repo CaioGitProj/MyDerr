@@ -1,6 +1,6 @@
 package br.com.BdAvancado.MyDeer.service;
 
-import br.com.BdAvancado.MyDeer.model.superClasses.GenericUser;
+import br.com.BdAvancado.MyDeer.model.GenericUser;
 import br.com.BdAvancado.MyDeer.repository.GenericUserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

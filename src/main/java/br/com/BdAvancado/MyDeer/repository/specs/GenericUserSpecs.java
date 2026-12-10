@@ -1,9 +1,8 @@
 package br.com.BdAvancado.MyDeer.repository.specs;
 
-import br.com.BdAvancado.MyDeer.model.superClasses.GenericUser;
+import br.com.BdAvancado.MyDeer.model.GenericUser;
 import org.springframework.data.jpa.domain.Specification;
 
-import java.util.Date;
 import java.util.UUID;
 
 public class GenericUserSpecs

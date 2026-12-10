@@ -2,14 +2,15 @@ package br.com.BdAvancado.MyDeer.controller.restCotrollers;
 
 import br.com.BdAvancado.MyDeer.controller.GenericController.CRUDController;
 import br.com.BdAvancado.MyDeer.model.PetSitter;
-import br.com.BdAvancado.MyDeer.model.superClasses.GenericUser;
 import br.com.BdAvancado.MyDeer.service.PetSitterService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import static br.com.BdAvancado.MyDeer.repository.specs.GenericUserSpecs.*;
+
+import java.util.Optional;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/pet-sitters")
@@ -26,4 +27,34 @@ public class PetSitterController implements CRUDController
         var url = gerarHeaderLocation(sitter.getId());
         return ResponseEntity.created(url).build();
     }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<Void> atualizarSitter(@PathVariable UUID id, @RequestBody PetSitter sitter)
+    {
+        if(petSitterService.pesquisarSitterId(id).isEmpty())
+        {
+            return ResponseEntity.notFound().build();
+        }
+
+        Optional<PetSitter> sitter_aux = petSitterService.pesquisarSitterId(id);
+        sitter.setId(sitter_aux.get().getId());
+
+        petSitterService.salvarSitter(sitter);
+
+        return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/{id}")
+    public ResponseEntity<Void> transformarUserSitter(@RequestParam UUID id)
+    {
+        if(petSitterService.transformarUserSitter(id) == null)
+        {
+            ResponseEntity.badRequest();
+        }
+
+        petSitterService.transformarUserSitter(id);
+        var url = gerarHeaderLocation(id);
+        return ResponseEntity.created(url).build();
+    }
+
 }

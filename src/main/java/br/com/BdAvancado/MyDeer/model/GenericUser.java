@@ -1,10 +1,9 @@
-package br.com.BdAvancado.MyDeer.model.superClasses;
+package br.com.BdAvancado.MyDeer.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.SuperBuilder;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
@@ -13,8 +12,6 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "generic_user")
-@SuperBuilder
-@Inheritance(strategy = InheritanceType.JOINED)
 @Data
 @EntityListeners(AuditingEntityListener.class)
 @AllArgsConstructor
@@ -28,7 +25,10 @@ public class GenericUser
     private String username;
 
     @CreatedDate
-    private Date creationDate;
+    private Date creationData;
 
     private String userPassword;
+
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private PetSitter petSitter;
 }

@@ -25,24 +25,32 @@ create table preco_petsitter(
 create table pet_sitter(
 
                            id 				uuid not null primary key,
+                           user_id			uuid not null unique,
                            descricao		varchar(600),
 
-                           constraint fk_generic_user_join foreign key(id) references generic_user(id)
+                           constraint fk_generic_user foreign key(user_id) references generic_user(id)
 
 );
 
 drop table if exists preco_petsitter;
 drop table if exists pet_sitter;
+drop table if exists generic_user;
 
 
 
 create table log_pet_sitter_username(
 
-                                        id 					uuid primary key,
-                                        antigo_username		varchar(50) not null unique,
-                                        novo_username		varchar(50) not null unique
+                                        id_log				bigint generated always as identity primary key,
+                                        id_pet_sitter 		uuid,
+                                        antigo_username		varchar(50) not null,
+                                        novo_username		varchar(50) not null
 
 );
+
+drop table if exists log_pet_sitter_username;
+
+select * from generic_user gu;
+select * from pet_sitter ps;
 
 ---------------------------------------- Começo do código
 --- view dos petSitters indicando qual tem o menor preço e mais modalidades
@@ -57,7 +65,7 @@ select
 
 from pet_sitter ps
          inner join generic_user gu
-                    on gu.id = ps.id
+                    on gu.id = ps.user_id
          left join preco_petsitter pp
                    on pp.pet_sitter_id = ps.id
 group by
@@ -69,6 +77,8 @@ order by
     menor_preco
 
 
+drop view vw_relatorio_pet_sitter;
+select * from vw_relatorio_pet_sitter vrps;
 
 --- Trigger se alguém for trocar de username
 create or replace function fn_troca_username_pet_sitter()
@@ -81,8 +91,10 @@ begin
 			raise exception 'Novo username deve ser diferente do antigo';
 end if;
 
-insert into log_pett_sitter_username(id, antigo_username, novo_username)
+insert into log_pett_sitter_username(id_pet_sitter, antigo_username, novo_username)
 values(new.id, old.username, new.username);
+
+return new;
 end;
 $$;
 
