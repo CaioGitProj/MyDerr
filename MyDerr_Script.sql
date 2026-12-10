@@ -101,3 +101,38 @@ $$;
 create or replace trigger trg_troca_username_pet_sitter
 before update of username on generic_user
     for each row execute function fn_troca_username_pet_sitter();
+
+
+create or replace function fn_descricao_nula()
+returns trigger
+language plpgsql
+as
+$$
+begin
+		if new.descricao is null then
+			new.descricao := 'Descrição ainda não fornecida pelo usuário';
+end if;
+
+return new;
+end;
+$$;
+
+create or replace trigger trg_descricao_nula
+before insert on pet_sitter
+for each row execute function fn_descricao_nula();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

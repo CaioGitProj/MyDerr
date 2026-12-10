@@ -45,15 +45,16 @@ public class PetSitterController implements CRUDController
     }
 
     @PostMapping("/{id}")
-    public ResponseEntity<Void> transformarUserSitter(@RequestParam UUID id)
+    public ResponseEntity<Void> transformarUserSitter(@PathVariable UUID id)
     {
-        if(petSitterService.transformarUserSitter(id) == null)
+        PetSitter sitter = petSitterService.transformarUserSitter(id);
+
+        if (sitter == null)
         {
-            ResponseEntity.badRequest();
+            return ResponseEntity.notFound().build();
         }
 
-        petSitterService.transformarUserSitter(id);
-        var url = gerarHeaderLocation(id);
+        var url = gerarHeaderLocation(sitter.getId());
         return ResponseEntity.created(url).build();
     }
 
