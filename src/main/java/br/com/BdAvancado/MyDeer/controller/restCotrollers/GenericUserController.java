@@ -1,5 +1,6 @@
 package br.com.BdAvancado.MyDeer.controller.restCotrollers;
 
+import br.com.BdAvancado.MyDeer.controller.GenericController.CRUDController;
 import br.com.BdAvancado.MyDeer.model.superClasses.GenericUser;
 import br.com.BdAvancado.MyDeer.service.GenericUserService;
 import lombok.RequiredArgsConstructor;
@@ -12,13 +13,16 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/generic-users")
 @RequiredArgsConstructor
-public class GenericUserController
+public class GenericUserController implements CRUDController
 {
     private final GenericUserService genericUserService;
 
-    @PostMapping("")
+    @PostMapping
     public ResponseEntity<Void> salvar(@RequestBody GenericUser user)
     {
+        genericUserService.salvarUser(user);
 
+        var url = gerarHeaderLocation(user.getId());
+        return ResponseEntity.created(url).build();
     }
 }
